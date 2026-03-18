@@ -1,0 +1,81 @@
+﻿@model List<Jugador>
+
+<style>
+    .jugadores-title {
+        font-weight: 700;
+        color: #1f2937;
+    }
+
+    .jugador-card {
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        height: 100%;
+    }
+
+    .jugador-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .jugador-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .jugador-badge {
+        background: #111827;
+        color: #fff;
+        border-radius: 999px;
+        padding: 0.35rem 0.85rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .jugador-meta {
+        color: #4b5563;
+        margin-bottom: 0.35rem;
+    }
+
+    .jugador-nombre {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 0.6rem;
+    }
+</style>
+
+<div class="container py-4">
+    <h1 class="jugadores-title mb-4">Plantilla de Jugadores</h1>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (Jugador jugador in Model)
+            {
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card jugador-card">
+                        <img src="@jugador.Imagen" class="jugador-img" alt="@jugador.Nombre" />
+
+                        <div class="card-body">
+                            <span class="jugador-badge">#@jugador.Numero</span>
+
+                            <h2 class="jugador-nombre mt-3">@jugador.Nombre</h2>
+
+                            <p class="jugador-meta mb-1"><strong>Posición:</strong> @jugador.Posicion</p>
+                            <p class="jugador-meta mb-0"><strong>Edad:</strong> @jugador.Edad años</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">No hay jugadores para mostrar.</div>
+    }
+</div>
+
